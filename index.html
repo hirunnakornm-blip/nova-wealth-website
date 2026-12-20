@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Wealth Asset — ห้องเช่า คอนโด พื้นที่เชิงพาณิชย์</title>
+<meta name="description" content="ROSA by Nova Wealth Asset — ค้นหาคอนโดและพื้นที่เชิงพาณิชย์ให้เช่า พร้อมรูปภาพจริง ทำเลใกล้เคียง และทีมงานดูแลตลอดสัญญา โทร 062-442-6529">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1F3527">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Nova Wealth Asset palette — deep green + gold on cream/white, same
+     family as the internal ROSA app. Layout follows a modern real-estate
+     landing page: top navbar, full-bleed hero with a floating search
+     card, value strip, listing cards, owner CTA banner, dark footer. */
+  :root {
+    --bg: #FFFFFF;
+    --bg-soft: #F7F4EE;
+    --panel: #FFFFFF;
+    --ink: #1A2A20;
+    --ink-secondary: #56655B;
+    --muted: #8A9189;
+    --border: #E6E3DA;
+    --green: #2C4A36;
+    --green-deep: #1F3527;
+    --green-soft: #EAF0EA;
+    --sage: #E1E9DD;
+    --sage-2: #C7D6C2;
+    --sage-3: #95AA98;
+    --gold: #C9A768;
+    --gold-deep: #8C6B33;
+    --gold-soft: #F6EEDC;
+    --danger: #B23A2E;
+    --success: #2E7D32;
+    --shadow: 0 18px 40px -22px rgba(26, 42, 32, 0.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121915; --bg-soft: #18211B; --panel: #1D2921; --ink: #ECE6D6; --ink-secondary: #A9B4AB; --muted: #7E8A82;
+      --border: #2F3D33; --green-soft: #223026; --gold-soft: #2D2A20; --gold-deep: #D9B978;
+      --sage: #1C2720; --sage-2: #26342A; --sage-3: #4E6455;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121915; --bg-soft: #18211B; --panel: #1D2921; --ink: #ECE6D6; --ink-secondary: #A9B4AB; --muted: #7E8A82;
+    --border: #2F3D33; --green-soft: #223026; --gold-soft: #2D2A20; --gold-deep: #D9B978;
+    --sage: #1C2720; --sage-2: #26342A; --sage-3: #4E6455;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Prompt', system-ui, sans-serif; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------------- Top bar + navbar ---------------- */
+  .topbar { background: var(--green-deep); color: rgba(243, 238, 226, 0.78); font-size: 12.5px; }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 34px; }
+  .topbar a { color: #F3EEE2; text-decoration: none; font-weight: 600; }
+  .topbar .tb-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .navbar { position: sticky; top: 0; z-index: 40; background: var(--panel); border-bottom: 1px solid var(--border); }
+  .navbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer; color: var(--green); }
+  .brand svg { width: 38px; height: 32px; flex-shrink: 0; }
+  .brand-nova { font-weight: 800; font-size: 19px; letter-spacing: .03em; line-height: 1; }
+  .brand-wealth { font-size: 10px; font-weight: 600; letter-spacing: .14em; color: var(--gold-deep); margin-top: 3px; }
+
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-link {
+    padding: 9px 14px; border-radius: 8px; font-size: 14.5px; color: var(--ink-secondary);
+    text-decoration: none; cursor: pointer; position: relative;
+  }
+  .nav-link:hover { color: var(--green); background: var(--green-soft); }
+  .nav-link.active { color: var(--green); font-weight: 600; }
+  .nav-link.active::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--gold); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px;
+    background: var(--green); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--green-deep); }
+  .menu-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; width: 42px; height: 42px; font-size: 20px; color: var(--ink); cursor: pointer; }
+
+  @media (max-width: 820px) {
+    .menu-toggle { display: inline-block; }
+    .nav-cta { display: none; }
+    .nav-links {
+      display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch;
+      background: var(--panel); border-bottom: 1px solid var(--border); padding: 8px 16px 14px; box-shadow: var(--shadow);
+    }
+    .nav-links.open { display: flex; }
+    .nav-link.active::after { display: none; }
+    .nav-links .nav-cta-mobile { display: flex; }
+    .topbar .tb-note, .topbar .tb-mail { display: none; }
+  }
+  .nav-cta-mobile { display: none; justify-content: center; margin-top: 6px; }
+  @media (max-width: 1000px) { .topbar .tb-note { display: none; } }
+
+  /* ---------------- Hero ---------------- */
+  .hero { position: relative; background: #2C4A36; overflow: hidden; } /* "Nova Forest": solid brand green, no fade — same pair as the logo (gold on green) */
+  .hero::after { content: ''; position: absolute; width: 180px; height: 180px; left: -60px; bottom: -70px; border-radius: 50%; border: 2px solid rgba(229, 187, 118, 0.45); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 26px 16px 72px; }
+  .hero-copy { position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; letter-spacing: .08em; color: #E5BB76; font-weight: 700; margin-bottom: 10px; }
+  .hero-eyebrow::before { content: ''; width: 22px; height: 2px; background: #E5BB76; border-radius: 2px; }
+  .hero h1 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.12; font-weight: 800; color: #F6F1E6; max-width: 560px; }
+  .hero h1 em { font-style: normal; color: #E5BB76; }
+  .hero p { font-size: 15.5px; color: #CFDCCF; max-width: 500px; margin: 10px 0 20px; line-height: 1.65; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .btn-primary, .hero .btn-ghost { height: 44px; }
+  .hero .btn-primary { background: #E5BB76; color: #1F2A24; }
+  .hero .btn-primary:hover { background: #EDCD99; }
+  .hero .btn-ghost { color: #F6F1E6; }
+  .hero .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+  .hero-frame { position: absolute; top: 0; right: 0; bottom: 0; width: min(47vw, 800px); }
+  .hero-arch { height: 100%; border-radius: 190px 0 0 0; overflow: hidden; background: var(--sage-2); }
+  .hero-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
+  .hero-sparkle { position: absolute; left: -48px; top: 26px; width: 40px; height: 40px; color: var(--gold); }
+  .hero-badge { position: absolute; left: -34px; bottom: 64px; display: flex; align-items: center; gap: 10px; background: var(--panel); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); }
+  .hero-badge b { font-size: 26px; line-height: 1; color: var(--green); }
+  .hero-badge span { font-size: 12.5px; line-height: 1.35; color: var(--ink-secondary); }
+  @media (max-width: 820px) {
+    .hero::after { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 18px; padding: 26px 16px 70px; }
+    .hero p { margin: 8px 0 16px; }
+    .hero-frame { position: relative; width: 100%; }
+    .hero-arch { height: auto; aspect-ratio: 2.3 / 1; border: 5px solid #fff; border-radius: 80px 18px 18px 18px; }
+    .hero-badge { left: 12px; bottom: -16px; }
+    .hero-sparkle { left: auto; right: 8px; top: -18px; }
+  }
+  @media (min-width: 821px) {
+    .hero h1 br { display: none; }
+  }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 10px;
+    font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: var(--green-deep); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid currentColor; }
+  .btn-ghost:hover { background: rgba(44, 74, 54, 0.07); }
+
+  /* Floating search card overlapping the hero */
+  .search-wrap { position: relative; z-index: 5; margin-top: -40px; }
+  .search-panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; box-shadow: var(--shadow);
+  }
+  /* Labels stay for screen readers; the first option already names each filter */
+  .search-field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .search-field select {
+    width: 100%; height: 44px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 14.5px; font-family: inherit; background: var(--bg-soft); color: var(--ink);
+  }
+  .search-btn {
+    height: 44px; padding: 0 26px; border: none; border-radius: 10px; background: var(--green); color: #fff;
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .search-btn:hover { background: var(--green-deep); }
+  @media (min-width: 760px) { .search-panel { grid-template-columns: 1fr 1fr 1fr auto; align-items: end; padding: 12px 14px; } }
+
+  /* ---------------- Value strip ---------------- */
+  .values { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 40px 0 8px; }
+  @media (min-width: 640px) { .values { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) { .values { grid-template-columns: repeat(4, 1fr); } }
+  .value { display: flex; gap: 14px; align-items: flex-start; }
+  .value-icon {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--sage); color: var(--green);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .value-icon svg { width: 22px; height: 22px; }
+  .value h3 { font-size: 15px; margin-bottom: 4px; }
+  .value p { margin: 0; font-size: 13px; color: var(--ink-secondary); line-height: 1.55; }
+
+  /* ---------------- Sections ---------------- */
+  .section { padding: 48px 0 8px; }
+  #listings-section { padding-top: 22px; }
+  #listings-section .section-head { margin-bottom: 12px; align-items: center; }
+  #listings-section h2 { font-size: 24px; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .eyebrow { font-size: 12px; letter-spacing: .1em; color: var(--gold-deep); font-weight: 700; margin-bottom: 6px; }
+  .section h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; }
+  .count-note { font-size: 13.5px; color: var(--ink-secondary); }
+
+  .zone-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .zone-card {
+    flex: 0 0 auto; min-width: 150px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; cursor: pointer;
+  }
+  .zone-card:hover { border-color: var(--gold); }
+  .zone-card .zone-name { font-weight: 700; font-size: 14px; }
+  .zone-card .zone-count { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  /* ---------------- Listing cards ---------------- */
+  .listing-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 620px) { .listing-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) { .listing-grid { grid-template-columns: repeat(3, 1fr); } }
+  .listing-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    cursor: pointer; transition: box-shadow .15s ease, transform .15s ease;
+  }
+  .listing-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .listing-photo { height: 200px; background: var(--bg-soft); position: relative; }
+  .listing-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .no-photo { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 12.5px; }
+  .badge-type, .badge-status {
+    position: absolute; top: 12px; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  }
+  .badge-type { left: 12px; background: var(--sage); color: var(--green-deep); }
+  .badge-status { right: 12px; background: rgba(255,255,255,0.92); color: var(--success); }
+  .listing-body { padding: 16px 18px 18px; }
+  .listing-price { font-size: 21px; font-weight: 800; color: var(--ink); }
+  .listing-price span { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+  .listing-specs { display: flex; gap: 6px 16px; flex-wrap: wrap; margin: 8px 0 6px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .listing-specs span { display: inline-flex; align-items: center; gap: 6px; }
+  .listing-specs svg { width: 16px; height: 16px; color: var(--gold-deep); }
+  .listing-project { font-size: 13px; color: var(--ink-secondary); }
+  .listing-no { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 11px; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+  .listing-no b { color: var(--ink-secondary); font-weight: 600; }
+
+  .empty-state {
+    grid-column: 1 / -1; text-align: center; color: var(--ink-secondary); padding: 44px 20px; font-size: 14.5px;
+    background: var(--bg-soft); border: 1px dashed var(--border); border-radius: 14px; line-height: 1.7;
+  }
+  .empty-state a { color: var(--green); font-weight: 700; }
+  .loading-note { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 13.5px; padding: 28px; }
+
+  /* ---------------- Owner CTA banner ---------------- */
+  .cta-banner {
+    margin: 56px 0 8px; border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 1fr;
+    background: var(--sage); color: var(--ink);
+  }
+  @media (min-width: 820px) { .cta-banner { grid-template-columns: 1.1fr 1fr; } }
+  .cta-text { padding: 36px 32px; }
+  .cta-text .eyebrow { color: var(--gold-deep); }
+  .cta-text h2 { font-size: clamp(22px, 2.6vw, 30px); margin-bottom: 10px; }
+  .cta-text p { color: var(--ink-secondary); font-size: 14.5px; line-height: 1.65; margin: 0 0 22px; max-width: 460px; }
+  .cta-img { min-height: 220px; background: url('assets/hero-banner.jpg') 30% center / cover no-repeat; }
+
+  /* ---------------- Detail ---------------- */
+  .detail-back { display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-size: 14px; font-weight: 600; text-decoration: none; margin: 24px 0 14px; cursor: pointer; }
+  /* Mosaic gallery: 1 large + up to 4 small; click opens the lightbox. */
+  .gallery { display: grid; gap: 8px; height: 440px; border-radius: 16px; overflow: hidden; margin-bottom: 22px; }
+  .gallery .g-tile { position: relative; overflow: hidden; background: var(--bg-soft); cursor: zoom-in; }
+  .gallery .g-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+  .gallery .g-tile:hover img { transform: scale(1.03); }
+  .gallery .g-cat { position: absolute; left: 10px; bottom: 10px; background: rgba(20,34,25,0.72); color: #fff; font-size: 11.5px; padding: 3px 9px; border-radius: 6px; }
+  .gallery .g-more { position: absolute; inset: 0; background: rgba(20,34,25,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+  .gallery .g-all { display: none; position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.94); color: var(--green); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 8px; }
+  .gallery.g-n1 { grid-template-columns: 1fr; }
+  .gallery.g-n2 { grid-template-columns: 2fr 1fr; }
+  .gallery.g-n3, .gallery.g-n4, .gallery.g-n5 { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .gallery.g-n3 .g-tile:first-child, .gallery.g-n4 .g-tile:first-child, .gallery.g-n5 .g-tile:first-child { grid-row: span 2; }
+  .gallery.g-n3 .g-tile:nth-child(2), .gallery.g-n3 .g-tile:nth-child(3) { grid-column: span 2; }
+  .gallery.g-n4 .g-tile:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; }
+  .gallery .no-photo { height: 100%; }
+  @media (max-width: 700px) {
+    .gallery { height: 260px; grid-template-columns: 1fr !important; grid-template-rows: 1fr !important; }
+    .gallery .g-tile:not(:first-child) { display: none; }
+    .gallery .g-tile:first-child { grid-row: auto !important; }
+    .gallery .g-all { display: block; }
+  }
+
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(12,18,14,0.94); display: flex; align-items: center; justify-content: center; }
+  .lightbox img { max-width: 92vw; max-height: 80vh; border-radius: 10px; object-fit: contain; }
+  .lb-caption { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; color: #E4EAE5; font-size: 14px; }
+  .lb-btn { position: absolute; background: rgba(255,255,255,0.12); color: #fff; border: none; width: 48px; height: 48px; border-radius: 50%; font-size: 24px; cursor: pointer; }
+  .lb-btn:hover { background: rgba(255,255,255,0.24); }
+  .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+  .lb-close { right: 16px; top: 16px; font-size: 20px; }
+
+  /* In-page message box styled like a Windows dialog, in the Nova palette
+     (used instead of browser popups: phone link on desktop, lead form). */
+  .win-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(12,18,14,0.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .win { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--green-deep); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px -20px rgba(0,0,0,0.55); animation: win-in .14s ease-out; }
+  @keyframes win-in { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+  .win-title { display: flex; align-items: center; justify-content: space-between; height: 40px; padding-left: 14px; background: var(--green-deep); color: #fff; font-size: 13.5px; font-weight: 600; }
+  .win-title .win-logo { display: inline-flex; align-items: center; gap: 8px; }
+  .win-title .win-logo svg { width: 20px; height: 17px; color: #fff; }
+  .win-x { width: 46px; height: 40px; border: none; background: transparent; color: #fff; font-size: 15px; cursor: pointer; }
+  .win-x:hover { background: #C42B1C; }
+  .win-body { display: flex; gap: 14px; align-items: flex-start; padding: 22px 20px 20px; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
+  .win-icon { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; }
+  .win-icon.info { background: var(--green-soft); color: var(--green); }
+  .win-icon.ok { background: #E3F1E5; color: var(--success); }
+  .win-icon.warn { background: var(--gold-soft); color: var(--gold-deep); }
+  .win-big { font-size: 24px; font-weight: 800; color: var(--green); letter-spacing: .02em; margin: 4px 0 2px; }
+  .win-note { font-size: 12.5px; color: var(--ink-secondary); }
+  .win-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; background: var(--bg-soft); border-top: 1px solid var(--border); }
+  .win-btn { min-width: 100px; height: 36px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .win-btn:hover { border-color: var(--green); }
+  .win-btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+  .win-btn.primary:hover { background: var(--green-deep); }
+  .win-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .detail-title { font-size: 24px; font-weight: 800; }
+  .detail-sub { color: var(--ink-secondary); font-size: 13.5px; margin-top: 4px; }
+  .detail-price { font-size: 26px; font-weight: 800; color: var(--green); }
+  .detail-grid { display: grid; grid-template-columns: 1fr; gap: 20px; padding-bottom: 10px; }
+  @media (min-width: 820px) { .detail-grid { grid-template-columns: 1.4fr 1fr; } }
+  .info-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+  .info-card h3 { font-size: 15px; margin-bottom: 10px; }
+  .info-row { display: flex; justify-content: space-between; font-size: 13.5px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row span:first-child { color: var(--ink-secondary); }
+  .landmark-line { display: flex; justify-content: space-between; font-size: 13.5px; padding: 6px 0; }
+  .landmark-line .tag { font-size: 11px; background: var(--bg-soft); color: var(--ink-secondary); padding: 2px 8px; border-radius: 8px; margin-right: 6px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--gold-soft); color: var(--gold-deep); font-size: 12.5px; padding: 4px 11px; border-radius: 20px; }
+
+  .contact-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; position: sticky; top: 84px; box-shadow: var(--shadow); }
+  .contact-card h3 { font-size: 16px; margin-bottom: 4px; }
+  .contact-card p { font-size: 13px; color: var(--ink-secondary); margin: 0 0 14px; }
+  .contact-call { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 10px; border: 1px solid var(--green); color: var(--green); font-weight: 600; text-decoration: none; margin-bottom: 14px; }
+  .contact-call:hover { background: var(--green-soft); }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 5px; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 10px 12px; font-family: inherit; font-size: 14px; border: 1px solid var(--border);
+    border-radius: 9px; background: var(--bg-soft); color: var(--ink);
+  }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+  .form-group input:focus, .form-group textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .submit-btn {
+    width: 100%; height: 46px; border: none; border-radius: 10px; background: var(--green); color: #fff;
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .submit-btn:hover { background: var(--green-deep); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-success { background: #EAF4EC; border: 1px solid var(--success); color: #1F5C29; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-top: 10px; }
+  .form-error { background: #FBEDE8; border: 1px solid var(--danger); color: #7A2E22; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-top: 10px; }
+
+  /* ---------------- Blog ---------------- */
+  .blog-featured { display: grid; grid-template-columns: 1fr; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; margin-bottom: 24px; transition: box-shadow .15s ease; }
+  .blog-featured:hover { box-shadow: var(--shadow); }
+  @media (min-width: 820px) { .blog-featured { grid-template-columns: 1.4fr 1fr; } }
+  .blog-featured .blog-cover { height: 300px; }
+  .blog-featured .blog-card-body { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; }
+  .blog-featured .blog-card-title { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; }
+  .blog-featured .blog-card-excerpt { font-size: 14.5px; }
+  .blog-tag { display: inline-block; align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--gold-deep); background: var(--gold-soft); padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
+  .blog-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 620px) { .blog-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }
+  .blog-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: box-shadow .15s ease, transform .15s ease; display: flex; flex-direction: column; }
+  .blog-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .blog-cover { height: 180px; background: var(--bg-soft); }
+  .blog-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .blog-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .blog-card-date { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .blog-card-title { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+  .blog-card-excerpt { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.6; flex: 1; }
+  .blog-read { margin-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--green); }
+
+  .post { max-width: 760px; margin: 0 auto; }
+  .blog-post-cover { width: 100%; height: clamp(220px, 38vw, 420px); border-radius: 16px; overflow: hidden; background: var(--bg-soft); margin-bottom: 26px; }
+  .blog-post-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .blog-post-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; line-height: 1.25; margin: 6px 0 10px; }
+  .blog-post-meta { font-size: 13.5px; color: var(--muted); padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .blog-post-content { font-size: 16.5px; line-height: 1.9; color: var(--ink); }
+  .blog-post-content p { margin: 0 0 18px; }
+  .blog-post-content h2 { font-size: 22px; margin: 32px 0 12px; color: var(--green); }
+  .blog-post-content h3 { font-size: 18px; margin: 24px 0 10px; }
+  .blog-post-content ul, .blog-post-content ol { margin: 0 0 18px; padding-left: 22px; }
+  .blog-post-content li { margin-bottom: 6px; }
+  .blog-post-content blockquote { margin: 22px 0; padding: 14px 20px; border-left: 4px solid var(--gold); background: var(--gold-soft); border-radius: 0 10px 10px 0; color: var(--ink); }
+  .blog-post-content img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 16px 0 22px; }
+  .blog-post-content a { color: var(--green); font-weight: 600; }
+  /* ---------------- Contact page ---------------- */
+  .ct-wrap { max-width: 1160px; margin: 0 auto; padding: 36px 16px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .ct-left { position: relative; border-radius: 22px 0 0 22px; overflow: hidden; min-height: 620px; background: #2C4A36; }
+  .ct-left img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ct-left::after { content: ''; position: absolute; inset: 0; background: rgba(20,36,27,.55); }
+  .ct-copy { position: absolute; z-index: 1; left: 40px; right: 40px; bottom: 40px; color: #F6F1E6; }
+  .ct-copy .ey { color: #E5BB76; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; }
+  .ct-copy h1 { font-size: 34px; line-height: 1.25; margin: 10px 0 12px; font-weight: 800; }
+  .ct-copy p { color: #DCE5D8; font-size: 15px; line-height: 1.7; margin: 0 0 22px; }
+  .ct-points { display: grid; gap: 12px; }
+  .ct-point { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #E9EFE6; }
+  .ct-point b { display: block; color: #fff; font-size: 15px; }
+  .ct-ic { flex: 0 0 34px; height: 34px; border-radius: 50%; background: rgba(229,187,118,.22); color: #E5BB76; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+  .ct-right { background: #fff; border: 1px solid var(--border); border-left: none; border-radius: 0 22px 22px 0; padding: 40px 42px; }
+  .ct-right h2 { font-size: 24px; margin: 0 0 6px; }
+  .ct-right .sub { color: var(--ink-secondary); font-size: 14px; margin-bottom: 22px; }
+  .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ct-f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-secondary); }
+  .ct-f.full { grid-column: 1 / -1; }
+  .ct-f input, .ct-f select, .ct-f textarea { font: inherit; font-weight: 400; font-size: 14.5px; color: var(--ink); background: #FBF8F2; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+  .ct-f textarea { min-height: 110px; resize: vertical; }
+  .ct-send:disabled { opacity: .6; }
+  .ct-send { margin-top: 18px; width: 100%; height: 50px; border: none; border-radius: 12px; background: #2C4A36; color: #fff; font: inherit; font-weight: 700; font-size: 15.5px; }
+  .ct-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+  .ct-direct { display: flex; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--ink-secondary); flex-wrap: wrap; }
+  .ct-direct a { color: var(--green); font-weight: 700; text-decoration: none; }
+  @media (max-width: 820px) {
+    .ct-wrap { grid-template-columns: 1fr; padding: 20px 16px 48px; }
+    .ct-left { border-radius: 18px 18px 0 0; min-height: 430px; }
+    .ct-copy { left: 22px; right: 22px; bottom: 24px; } .ct-copy h1 { font-size: 26px; }
+    .ct-right { border-left: 1px solid var(--border); border-top: none; border-radius: 0 0 18px 18px; padding: 26px 20px; }
+    .ct-grid { grid-template-columns: 1fr; }
+  }
+  .post-cta { margin: 36px 0 8px; padding: 24px 26px; border-radius: 16px; background: var(--sage); color: var(--ink); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .post-cta h3 { font-size: 19px; margin-bottom: 4px; }
+  .post-cta p { margin: 0; color: var(--ink-secondary); font-size: 14px; }
+  .post-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .more-posts { margin-top: 44px; }
+  .more-posts h3 { font-size: 20px; margin-bottom: 16px; }
+
+  /* ---------------- Footer ---------------- */
+  .site-footer { background: var(--green-deep); color: #C9D4CB; margin-top: 64px; padding: 44px 0 0; }
+  .footer-grid { display: grid; grid-template-columns: 1fr; gap: 26px; font-size: 13.5px; }
+  @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+  .footer-grid h4 { font-size: 14px; color: #fff; margin: 0 0 12px; }
+  .footer-grid a { display: block; color: #C9D4CB; text-decoration: none; padding: 4px 0; cursor: pointer; }
+  .footer-grid a:hover { color: var(--gold); }
+  .footer-brand { display: flex; align-items: center; gap: 10px; color: #fff; margin-bottom: 12px; }
+  .footer-brand svg { width: 36px; height: 30px; }
+  .footer-brand .brand-wealth { color: var(--gold); }
+  .footer-phone { color: var(--gold) !important; font-weight: 700; font-size: 16px; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 32px; padding: 16px 0 22px; text-align: center; font-size: 12px; color: #93A396; }
+</style>
+</head>
+<body>
+
+<!-- Nova Wealth Asset logo mark (3 towers converging on a ring), inline SVG
+     in currentColor so it takes the green on the navbar and white/gold in
+     the footer. -->
+<template id="tpl-logo-mark">
+  <svg viewBox="0 0 48 40" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 34 L4 20 L12 8 L20 20 L20 34"></path>
+      <path d="M14 34 L14 14 L24 2 L34 14 L34 34"></path>
+      <path d="M28 34 L28 20 L36 8 L44 20 L44 34"></path>
+    </g>
+    <circle cx="24" cy="27" r="6.2" stroke="var(--gold)" stroke-width="2" fill="none"></circle>
+    <circle cx="24" cy="27" r="2.2" fill="var(--gold)"></circle>
+  </svg>
+</template>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-note">ROSA by Nova Wealth Asset · ผู้ให้บริการบริหารทรัพย์สินให้เช่า คอนโดและพื้นที่เชิงพาณิชย์</span>
+    <span><span class="tb-mail"><a href="mailto:sales@novawealthasset.com">sales@novawealthasset.com</a> &nbsp;·&nbsp; </span>โทร <a href="tel:0624426529">062-442-6529</a></span>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="wrap">
+    <a class="brand" id="nav-brand" onclick="goBrowse()" aria-label="หน้าแรก">
+      <div>
+        <div class="brand-nova">NOVA</div>
+        <div class="brand-wealth">WEALTH ASSET</div>
+      </div>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a class="nav-link" id="nav-home" onclick="goBrowse()">หน้าแรก</a>
+      <a class="nav-link" id="nav-blog" onclick="goBlogList()">Blog</a>
+      <a class="nav-link" id="nav-contact" onclick="goContact()">ติดต่อเรา</a>
+      <a class="nav-cta nav-cta-mobile" href="tel:0624426529">&#9742; โทร 062-442-6529</a>
+    </nav>
+    <a class="nav-cta" href="tel:0624426529">&#9742; 062-442-6529</a>
+    <button class="menu-toggle" onclick="toggleNav()" aria-label="เปิดเมนู">&#9776;</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- BROWSE VIEW -->
+  <div id="view-browse">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">ROSA BY NOVA WEALTH ASSET</span>
+          <h1>หาห้องเช่าที่ใช่<br>กับ <em>ROSA</em></h1>
+          <p>คอนโดและพื้นที่เชิงพาณิชย์ พร้อมรูปภาพจริง ทำเลใกล้เคียง และทีมงานดูแลตลอดสัญญา</p>
+          <div class="hero-actions">
+            <a class="btn-primary" onclick="scrollToListings()">ดูห้องว่าง &rarr;</a>
+            <a class="btn-ghost" href="tel:0624426529">&#9742; โทร 062-442-6529</a>
+          </div>
+        </div>
+        <div class="hero-frame">
+          <svg class="hero-sparkle" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21.5 14 26 18.5 38 20 C26 21.5 21.5 26 20 38 C18.5 26 14 21.5 2 20 C14 18.5 18.5 14 20 2Z" fill="currentColor"/></svg>
+          <div class="hero-arch"><img src="assets/hero-banner.jpg" alt="ห้องตัวอย่างจาก ROSA"></div>
+          <div class="hero-badge" id="hero-badge" hidden><b id="hero-count"></b><span>ห้องว่าง<br>พร้อมเข้าอยู่</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap search-wrap">
+      <div class="search-panel">
+        <div class="search-field">
+          <label for="f-type">ประเภททรัพย์</label>
+          <select id="f-type">
+            <option value="">ทุกประเภท</option>
+            <option value="Condo">คอนโด</option>
+            <option value="Commercial">พื้นที่เชิงพาณิชย์</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="f-roomtype">ประเภทห้อง</label>
+          <select id="f-roomtype">
+            <option value="">ทุกประเภทห้อง</option>
+            <option value="Studio">Studio</option>
+            <option value="1BR">1 ห้องนอน</option>
+            <option value="2BR">2 ห้องนอน</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="f-price">ช่วงราคา</label>
+          <select id="f-price">
+            <option value="">ทุกช่วงราคา</option>
+            <option value="0-10000">ไม่เกิน 10,000</option>
+            <option value="10000-15000">10,000 - 15,000</option>
+            <option value="15000-20000">15,000 - 20,000</option>
+            <option value="20000-999999">20,000 ขึ้นไป</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="applyFilters()">&#8981; ค้นหา</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="section" id="listings-section">
+        <div class="section-head">
+          <h2>ห้องว่างพร้อมเช่า</h2>
+          <div class="count-note" id="listing-count"></div>
+        </div>
+        <div id="listing-grid" class="listing-grid">
+          <div class="loading-note">กำลังโหลดรายการห้องว่าง...</div>
+        </div>
+      </section>
+
+      <div class="values">
+        <div class="value">
+          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></div>
+          <div><h3>รูปภาพจริงทุกห้อง</h3><p>ดูห้องจริงก่อนตัดสินใจ ทุกมุมทุกหมวด</p></div>
+        </div>
+        <div class="value">
+          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><h3>ทำเลใกล้เคียงครบ</h3><p>รู้ระยะห่างโรงพยาบาล ห้าง และการเดินทาง</p></div>
+        </div>
+        <div class="value">
+          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+          <div><h3>สัญญาชัดเจน</h3><p>เอกสารสัญญาเช่าเป็นมาตรฐาน อ่านง่าย</p></div>
+        </div>
+        <div class="value">
+          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/></svg></div>
+          <div><h3>ทีมงานดูแลตลอดสัญญา</h3><p>แจ้งซ่อม สอบถาม ติดต่อได้ตลอด</p></div>
+        </div>
+      </div>
+
+      <section class="section" id="zones-section" hidden>
+        <div class="section-head"><div><div class="eyebrow">ทำเล</div><h2>ทำเลยอดนิยม</h2></div></div>
+        <div class="zone-row" id="zone-row"></div>
+      </section>
+
+
+      <div class="cta-banner">
+        <div class="cta-text">
+          <div class="eyebrow">สำหรับเจ้าของห้อง</div>
+          <h2>มีคอนโดอยากปล่อยเช่า?</h2>
+          <p>ให้ Nova Wealth Asset ดูแลให้ครบ ตั้งแต่หาผู้เช่า ทำสัญญา เก็บค่าเช่า ไปจนถึงดูแลซ่อมบำรุง พร้อมรายงานให้เจ้าของทุกเดือน</p>
+          <a class="btn-primary" href="tel:0624426529">&#9742; ปรึกษาเรา 062-442-6529</a>
+        </div>
+        <div class="cta-img" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div id="view-detail" class="wrap" hidden>
+    <a class="detail-back" onclick="goBrowse()">&larr; กลับไปหน้ารายการห้อง</a>
+    <div id="detail-body"><div class="loading-note">กำลังโหลดข้อมูล...</div></div>
+  </div>
+
+  <!-- BLOG LIST VIEW -->
+  <div id="view-blog-list" class="section wrap" hidden>
+    <div class="section-head"><div><div class="eyebrow">ROSA BLOG</div><h2>บทความ &amp; สาระน่ารู้</h2></div></div>
+    <div id="blog-grid">
+      <div class="loading-note">กำลังโหลดบทความ...</div>
+    </div>
+  </div>
+
+  <!-- CONTACT VIEW -->
+  <div id="view-contact" hidden>
+<div class="ct-wrap">
+  <div class="ct-left"><img src="assets/hero-banner.jpg" alt="" loading="lazy">
+    <div class="ct-copy">
+      <div class="ey">ติดต่อเรา</div>
+      <h1>คุยกับทีมที่ดูแลห้องจริง</h1>
+      <p>กำลังหาห้องเช่า หรืออยากให้เราดูแลห้องของคุณ บอกเราสั้นๆ ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมง</p>
+      <div class="ct-points">
+        <div class="ct-point"><span class="ct-ic">1</span><div><b>ทุกห้องมีสัญญากับเจ้าของห้อง</b>ห้องที่ขึ้นบนเว็บนี้ เจ้าของเซ็นสัญญาให้เราดูแลแล้วทุกห้อง</div></div>
+        <div class="ct-point"><span class="ct-ic">2</span><div><b>รูปจริง ราคาจริง</b>เงื่อนไขหลักเขียนไว้ในหน้าห้องตั้งแต่แรก</div></div>
+        <div class="ct-point"><span class="ct-ic">3</span><div><b>ดูแลต่อหลังเซ็นสัญญา</b>แจ้งซ่อมหรือสอบถาม ติดต่อทีมเดิมได้ตลอดสัญญา</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ct-right">
+    <h2>ส่งข้อความถึงเรา</h2>
+    <div class="sub">กรอกเท่าที่สะดวก ช่องที่มี * จำเป็นต้องกรอก</div>
+    <div class="ct-grid">
+      <label class="ct-f">ชื่อ-นามสกุล *<input id="ct-name" placeholder="ชื่อของคุณ" maxlength="120"></label>
+      <label class="ct-f">เบอร์โทร *<input id="ct-phone" type="tel" placeholder="08x-xxx-xxxx" maxlength="40"></label>
+      <label class="ct-f">อีเมล<input id="ct-email" type="email" placeholder="ไม่บังคับ" maxlength="120"></label>
+      <label class="ct-f">LINE ID<input id="ct-line" placeholder="ไม่บังคับ" maxlength="80"></label>
+      <label class="ct-f full">เรื่องที่ติดต่อ<select id="ct-topic"><option>หาห้องเช่า</option><option>ฝากห้องให้ Nova ดูแล</option><option>อื่นๆ</option></select></label>
+      <label class="ct-f full">ข้อความ<textarea id="ct-note" maxlength="1000" placeholder="เช่น ทำงานแถวแหลมฉบัง งบประมาณ 12,000 บาท อยากย้ายเข้าต้นเดือนหน้า"></textarea></label>
+    </div>
+    <button class="ct-send" id="ct-send" onclick="submitContact()">ส่งข้อความ</button>
+    <div class="ct-note">เราใช้ข้อมูลนี้เพื่อติดต่อกลับเท่านั้น</div>
+    <div class="ct-direct">หรือติดต่อโดยตรง <a href="tel:0624426529">&#9742; 062-442-6529</a> · <a href="mailto:sales@novawealthasset.com">sales@novawealthasset.com</a></div>
+  </div>
+</div>
+  </div>
+
+  <!-- BLOG DETAIL VIEW -->
+  <div id="view-blog-detail" class="wrap" hidden style="padding-bottom:20px;">
+    <a class="detail-back" onclick="goBlogList()">&larr; กลับไปหน้าบทความ</a>
+    <div id="blog-detail-body"><div class="loading-note">กำลังโหลดบทความ...</div></div>
+  </div>
+
+</main>
+
+<div class="lightbox" id="lightbox" hidden onclick="if (event.target === this) closeLightbox()">
+  <img id="lb-img" alt="">
+  <button class="lb-btn lb-prev" onclick="stepLightbox(-1)" aria-label="รูปก่อนหน้า">&#8249;</button>
+  <button class="lb-btn lb-next" onclick="stepLightbox(1)" aria-label="รูปถัดไป">&#8250;</button>
+  <button class="lb-btn lb-close" onclick="closeLightbox()" aria-label="ปิด">&#10005;</button>
+  <div class="lb-caption" id="lb-caption"></div>
+</div>
+
+<footer class="site-footer" id="contact-section">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand" id="footer-brand">
+        <div><div class="brand-nova">NOVA</div><div class="brand-wealth">WEALTH ASSET</div></div>
+      </div>
+      <div>ROSA by Nova Wealth Asset<br>ผู้ให้บริการบริหารทรัพย์สินให้เช่า คอนโดและพื้นที่เชิงพาณิชย์</div>
+    </div>
+    <div>
+      <h4>เมนู</h4>
+      <a onclick="goBrowse()">หน้าแรก</a>
+      <a onclick="goBlogList()">Blog</a>
+      <a onclick="goContact()">ติดต่อเรา</a>
+    </div>
+    <div>
+      <h4>ติดต่อเรา</h4>
+      <a class="footer-phone" href="tel:0624426529">062-442-6529</a>
+      <a href="#" id="footer-line">LINE Official</a>
+      <a href="mailto:sales@novawealthasset.com" id="footer-email">sales@novawealthasset.com</a>
+    </div>
+    <div>
+      <h4>ข้อมูล</h4>
+      <a href="#">นโยบายความเป็นส่วนตัว</a>
+      <a href="#">เงื่อนไขการใช้งาน</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">&copy; <span id="footer-year"></span> ROSA — Rental Operation &amp; Smart Assistant, powered by Nova Wealth Asset</div>
+</footer>
+
+<script>
+  /* ============================================================
+     CONFIG — the ROSA "Public API" Apps Script deployment (Execute
+     as: Me, Who has access: Anyone). It is a separate deployment from
+     the staff app on purpose: the staff app needs Google sign-in to
+     know who is using it, which would block anonymous visitors here.
+     ============================================================ */
+  var API_BASE = 'https://script.google.com/macros/s/AKfycbwOQzYP1I5CA8QNMH2-tuhBeDufg7D9rqdQTEZs4W6DzqjV71NJXllY3d-5Rgs6QDvPuw/exec';
+  var PHONE_DISPLAY = '062-442-6529';
+  var PHONE_TEL = '0624426529';
+  var EMAIL = 'sales@novawealthasset.com';
+
+  var state = { listings: [], filtered: [], blogPosts: [], loaded: false };
+
+  var ICON_SIZE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>';
+  var ICON_FLOOR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg>';
+  var ICON_BED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>';
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  function mountLogoMarks() {
+    var tpl = document.getElementById('tpl-logo-mark');
+    document.getElementById('nav-brand').prepend(tpl.content.cloneNode(true));
+    document.getElementById('footer-brand').prepend(tpl.content.cloneNode(true));
+  }
+
+  function toggleNav() { document.getElementById('nav-links').classList.toggle('open'); }
+  function closeNav() { document.getElementById('nav-links').classList.remove('open'); }
+
+  function setActiveNav(id) {
+    document.querySelectorAll('.nav-link').forEach(function (n) { n.classList.remove('active'); });
+    var el = document.getElementById(id);
+    if (el) el.classList.add('active');
+  }
+
+  function goContact() { closeNav(); location.hash = '#/contact'; }
+
+  function submitContact() {
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var name = v('ct-name'), phone = v('ct-phone'), btn = document.getElementById('ct-send');
+    if (!name || !phone) {
+      winDialog({ title: 'ข้อมูลยังไม่ครบ', icon: 'warn', html: 'กรุณากรอก<b>ชื่อ-นามสกุล</b>และ<b>เบอร์โทร</b>ก่อนส่งนะครับ' });
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'กำลังส่ง...';
+    jsonp({ api: 'lead', leadName: name, phone: phone, email: v('ct-email'), line: v('ct-line'), topic: v('ct-topic'), note: v('ct-note') }, function (res) {
+      btn.disabled = false; btn.textContent = 'ส่งข้อความ';
+      if (res.success) {
+        winDialog({ title: 'ส่งข้อความเรียบร้อย', icon: 'ok', html: 'ขอบคุณที่ติดต่อเราครับ<br>ทีมงานจะติดต่อกลับภายใน 24 ชม.<div class="win-note" style="margin-top:6px;">หากต้องการคุยด่วน โทร ' + PHONE_DISPLAY + '</div>' });
+        ['ct-name', 'ct-phone', 'ct-email', 'ct-line', 'ct-note'].forEach(function (id) { document.getElementById(id).value = ''; });
+      } else {
+        winDialog({ title: 'ส่งข้อความไม่สำเร็จ', icon: 'warn', html: esc(res.error) + '<div class="win-note" style="margin-top:6px;">ลองใหม่อีกครั้ง หรือโทร ' + PHONE_DISPLAY + '</div>' });
+      }
+    });
+  }
+  function scrollToListings() {
+    document.getElementById('listings-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* JSONP — Apps Script responses carry no CORS header, so the response
+     is loaded as a <script> tag (not subject to CORS) instead of fetch(). */
+  function jsonpOnce(params, timeoutMs, callback) {
+    var cbName = 'rosaCb' + Date.now() + Math.floor(Math.random() * 100000);
+    var script = document.createElement('script');
+    var done = false, timer;
+    var finish = function (data) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      window[cbName] = function () {}; // a late answer after a timeout is ignored
+      if (script.parentNode) script.parentNode.removeChild(script);
+      callback(data);
+    };
+    window[cbName] = finish;
+    var qs = Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + '=' + encodeURIComponent(params[k] == null ? '' : params[k]);
+    }).join('&');
+    script.src = API_BASE + '?' + qs + '&callback=' + cbName;
+    script.onerror = function () { finish({ success: false, error: 'โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่', network: true }); };
+    timer = setTimeout(function () { finish({ success: false, error: 'เชื่อมต่อช้า กรุณาลองใหม่', network: true }); }, timeoutMs);
+    document.body.appendChild(script);
+  }
+
+  /* Reads retry once by themselves when the connection hiccups; a lead is sent once only (no double submit). */
+  function jsonp(params, callback) {
+    var isRead = params.api !== 'lead';
+    jsonpOnce(params, isRead ? 15000 : 30000, function (res) {
+      if (!res.success && res.network && isRead) {
+        setTimeout(function () { jsonpOnce(params, 20000, callback); }, 700);
+        return;
+      }
+      callback(res);
+    });
+  }
+
+  /* Last good answer kept in this browser, shown at once on the next visit while a fresh copy loads. */
+  function readSaved(key) {
+    try { var raw = localStorage.getItem('nova.' + key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function saveLocal(key, data) {
+    try { localStorage.setItem('nova.' + key, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function money(n) { return '฿' + Number(n || 0).toLocaleString(); }
+
+  function callUsHtml() {
+    return 'โทร <a href="tel:' + PHONE_TEL + '">' + PHONE_DISPLAY + '</a> ให้ทีมงานช่วยหาห้องที่ตรงใจ';
+  }
+
+  function showListings(data) {
+    state.loaded = true;
+    state.listings = data;
+    document.getElementById('hero-count').textContent = data.length;
+    document.getElementById('hero-badge').hidden = !data.length;
+    applyFilters(true);
+    renderZones();
+  }
+
+  function loadListings() {
+    var saved = readSaved('listings');
+    if (saved && saved.length) showListings(saved);
+    jsonp({ api: 'listings' }, function (res) {
+      if (!res.success) {
+        if (!state.loaded) document.getElementById('listing-grid').innerHTML = '<div class="empty-state">' + esc(res.error) + '<br>' + callUsHtml() + '</div>';
+        return;
+      }
+      saveLocal('listings', res.data);
+      if (JSON.stringify(res.data) !== JSON.stringify(saved)) showListings(res.data);
+      prefetchPosts();
+    });
+  }
+
+  /* Blog list is fetched quietly after the rooms, so opening "Blog" is instant. */
+  function prefetchPosts() {
+    if (state.blogPosts.length || state.postsLoading) return;
+    state.postsLoading = true;
+    jsonp({ api: 'posts' }, function (res) {
+      state.postsLoading = false;
+      if (!res.success) return;
+      saveLocal('posts', res.data);
+      state.blogPosts = res.data;
+      if (location.hash === '#/blog') renderBlogList();
+    });
+  }
+
+  function renderZones() {
+    var zones = {};
+    state.listings.forEach(function (l) {
+      if (!l.zone) return;
+      zones[l.zone] = (zones[l.zone] || 0) + 1;
+    });
+    var keys = Object.keys(zones);
+    if (keys.length === 0) return;
+
+    document.getElementById('zones-section').hidden = false;
+    document.getElementById('zone-row').innerHTML = keys.map(function (z, i) {
+      return '<div class="zone-card" onclick="filterByZone(' + i + ')">' +
+        '<div class="zone-name">' + esc(z) + '</div>' +
+        '<div class="zone-count">' + zones[z] + ' ห้องว่าง</div></div>';
+    }).join('');
+    state.zoneKeys = keys;
+  }
+
+  function filterByZone(i) {
+    var zone = state.zoneKeys[i];
+    state.filtered = state.listings.filter(function (l) { return l.zone === zone; });
+    renderListings();
+    scrollToListings();
+  }
+
+  function applyFilters(quiet) {
+    var type = document.getElementById('f-type').value;
+    var roomType = document.getElementById('f-roomtype').value;
+    var priceRange = document.getElementById('f-price').value;
+    var min = 0, max = Infinity;
+    if (priceRange) {
+      var parts = priceRange.split('-');
+      min = Number(parts[0]);
+      max = Number(parts[1]);
+    }
+    state.filtered = state.listings.filter(function (l) {
+      if (type && l.propertyType !== type) return false;
+      if (roomType && l.type !== roomType) return false;
+      var rate = Number(l.rate) || 0;
+      return rate >= min && rate <= max;
+    });
+    renderListings();
+    if (quiet !== true) scrollToListings();
+  }
+
+  function renderListings() {
+    var grid = document.getElementById('listing-grid');
+    document.getElementById('listing-count').textContent = state.filtered.length ? 'พบ ' + state.filtered.length + ' ห้อง' : '';
+    if (state.filtered.length === 0) {
+      grid.innerHTML = '<div class="empty-state">' +
+        (state.listings.length === 0 ? 'ขณะนี้ยังไม่มีห้องว่างประกาศบนเว็บไซต์' : 'ไม่พบห้องว่างตามเงื่อนไขที่เลือก ลองปรับตัวกรองดูใหม่') +
+        '<br>' + callUsHtml() + '</div>';
+      return;
+    }
+    grid.innerHTML = state.filtered.map(function (l) {
+      var specs = [];
+      if (l.sizeSqm) specs.push('<span>' + ICON_SIZE + esc(l.sizeSqm) + ' ตร.ม.</span>');
+      if (l.floor) specs.push('<span>' + ICON_FLOOR + 'ชั้น ' + esc(l.floor) + '</span>');
+      if (l.typeLabel || l.type) specs.push('<span>' + ICON_BED + esc(l.typeLabel || l.type) + '</span>');
+      return '<div class="listing-card" onclick="goDetail(' + Number(l.id) + ')">' +
+        '<div class="listing-photo">' +
+          (l.coverPhoto ? '<img src="' + esc(l.coverPhoto) + '" alt="' + esc(l.project) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' : '') +
+          '<div class="no-photo" style="' + (l.coverPhoto ? 'display:none;' : '') + '">ยังไม่มีรูปภาพ</div>' +
+          '<span class="badge-type">' + esc(l.propertyType === 'Commercial' ? 'พื้นที่เชิงพาณิชย์' : 'ให้เช่า') + '</span>' +
+          '<span class="badge-status">' + (l.status === 'Reserved' ? 'มีผู้จองแล้ว' : 'ว่าง') + '</span>' +
+        '</div>' +
+        '<div class="listing-body">' +
+          '<div class="listing-price">' + money(l.rate) + '<span> /เดือน</span></div>' +
+          (specs.length ? '<div class="listing-specs">' + specs.join('') + '</div>' : '') +
+          '<div class="listing-project">' + esc(l.project) + (l.zone ? ' &middot; ' + esc(l.zone) : '') + '</div>' +
+          (l.listingNo ? '<div class="listing-no">Listing No. <b>' + esc(l.listingNo) + '</b></div>' : '') +
+        '</div></div>';
+    }).join('');
+  }
+
+  function goDetail(roomId) { location.hash = '#/room/' + roomId; }
+  function goBrowse() { closeNav(); if (location.hash) location.hash = ''; else route(); }
+  function goBlogList() { closeNav(); location.hash = '#/blog'; }
+  function goBlogDetail(slug) { location.hash = '#/blog/' + encodeURIComponent(slug); }
+
+  function renderDetail(roomId) {
+    showView('view-detail');
+    document.getElementById('detail-body').innerHTML = '<div class="loading-note">กำลังโหลดข้อมูล...</div>';
+
+    jsonp({ api: 'listing', roomId: roomId }, function (res) {
+      if (!res.success) {
+        document.getElementById('detail-body').innerHTML = '<div class="empty-state">' + esc(res.error) + '<br>' + callUsHtml() + '</div>';
+        return;
+      }
+      var d = res.data;
+      var room = d.room, property = d.property;
+
+      var photos = d.photos || [];
+      var shown = photos.slice(0, 5);
+      var galleryHtml = '<div class="gallery g-n' + Math.max(shown.length, 1) + '">' + (shown.length === 0
+        ? '<div class="g-tile" style="cursor:default;"><div class="no-photo">ยังไม่มีรูปภาพ</div></div>'
+        : shown.map(function (p, i) {
+            var extra = (i === 4 && photos.length > 5) ? '<div class="g-more">+' + (photos.length - 5) + ' รูป</div>' : '';
+            var all = (i === 0 && photos.length > 1) ? '<span class="g-all">ดูรูปทั้งหมด (' + photos.length + ')</span>' : '';
+            return '<div class="g-tile" onclick="openLightbox(' + i + ')"><img src="' + esc(p.url) + '" alt="' + esc(p.category) + '" loading="lazy" onerror="this.style.visibility=\'hidden\';">' +
+              (p.category && !extra ? '<span class="g-cat">' + esc(p.category) + '</span>' : '') + extra + all + '</div>';
+          }).join('')) + '</div>';
+
+      var landmarksHtml = d.landmarks.map(function (l) {
+        return '<div class="landmark-line"><span><span class="tag">' + esc(l.type) + '</span>' + esc(l.name) + '</span><span>' + esc(l.distance || '-') + '</span></div>';
+      }).join('') || '<div style="color:var(--muted);font-size:13px;">ยังไม่มีข้อมูลทำเลใกล้เคียง</div>';
+
+      var amenities = property && property.buildingAmenities ? String(property.buildingAmenities).split(',').map(function (s) { return s.trim(); }).filter(Boolean) : [];
+      var amenitiesHtml = amenities.length > 0
+        ? '<div class="chip-row">' + amenities.map(function (a) { return '<span class="chip">' + esc(a) + '</span>'; }).join('') + '</div>'
+        : '<div style="color:var(--muted);font-size:13px;">-</div>';
+
+      state.detail = { roomId: room.id, project: property ? property.propertyName : '', roomType: room.type, photos: photos };
+
+      document.getElementById('detail-body').innerHTML =
+        '<div class="detail-head">' +
+          '<div><div class="detail-title">' + esc(room.typeLabel || room.type || 'ห้องเช่า') + (property ? ' &middot; ' + esc(property.propertyName) : '') + '</div>' +
+          '<div class="detail-sub">' + (room.listingNo ? 'Listing No. <b>' + esc(room.listingNo) + '</b>' + (room.typeLabel ? ' &middot; ' + esc(room.type) : '') : esc(room.type)) + (room.floor ? ' &middot; ชั้น ' + esc(room.floor) : '') + (room.facing ? ' &middot; ทิศ' + esc(room.facing) : '') + (room.sizeSqm ? ' &middot; ' + esc(room.sizeSqm) + ' ตร.ม.' : '') + (property && property.zone ? ' &middot; ' + esc(property.zone) : '') + '</div></div>' +
+          '<div class="detail-price">' + money(room.rate) + '<span style="font-size:13px;color:var(--ink-secondary);font-weight:400;"> /เดือน</span></div>' +
+        '</div>' +
+        galleryHtml +
+        '<div class="detail-grid">' +
+          '<div>' +
+            (property && property.description ? '<div class="info-card">' + esc(property.description) + '</div>' : '') +
+            '<div class="info-card"><h3>ทำเลใกล้เคียง</h3>' + landmarksHtml + '</div>' +
+            '<div class="info-card"><h3>สิ่งอำนวยความสะดวกในโครงการ</h3>' + amenitiesHtml + '</div>' +
+            '<div class="info-card"><h3>เงื่อนไข</h3>' +
+              '<div class="info-row"><span>นโยบายสัตว์เลี้ยง</span><span>' + esc(property && property.petPolicy ? property.petPolicy : '-') + '</span></div>' +
+              '<div class="info-row"><span>สัญญาขั้นต่ำ</span><span>' + (property && property.minContractMonths ? esc(property.minContractMonths) + ' เดือน' : '-') + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="contact-card">' +
+              '<h3>สนใจห้องนี้?</h3>' +
+              '<p>โทรหาเราได้ทันที หรือกรอกข้อมูลไว้ ทีมงานจะติดต่อกลับภายใน 24 ชม.' + (room.listingNo ? ' แจ้ง Listing No. <b>' + esc(room.listingNo) + '</b> เมื่อโทรสอบถาม' : '') + '</p>' +
+              '<a class="contact-call" href="tel:' + PHONE_TEL + '">&#9742; โทร ' + PHONE_DISPLAY + '</a>' +
+              '<div class="form-group"><label>ชื่อ-นามสกุล *</label><input id="lead-name" type="text"></div>' +
+              '<div class="form-group"><label>เบอร์โทร *</label><input id="lead-phone" type="tel"></div>' +
+              '<div class="form-group"><label>ข้อความเพิ่มเติม</label><textarea id="lead-note" placeholder="เช่น สะดวกดูห้องวันไหน"></textarea></div>' +
+              '<button class="submit-btn" id="lead-submit" onclick="submitLead()">ส่งข้อมูลติดต่อกลับ</button>' +
+              '<div id="lead-feedback"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    });
+  }
+
+  function submitLead() {
+    var name = document.getElementById('lead-name').value.trim();
+    var phone = document.getElementById('lead-phone').value.trim();
+    var note = document.getElementById('lead-note').value.trim();
+    var feedback = document.getElementById('lead-feedback');
+    var btn = document.getElementById('lead-submit');
+
+    if (!name || !phone) {
+      winDialog({ title: 'ข้อมูลยังไม่ครบ', icon: 'warn', html: 'กรุณากรอก<b>ชื่อ-นามสกุล</b>และ<b>เบอร์โทร</b>ก่อนส่งนะครับ' });
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'กำลังส่ง...';
+
+    jsonp({
+      api: 'lead', leadName: name, phone: phone, note: note,
+      roomId: state.detail.roomId, project: state.detail.project, roomTypeInterest: state.detail.roomType
+    }, function (res) {
+      btn.disabled = false;
+      btn.textContent = 'ส่งข้อมูลติดต่อกลับ';
+      if (res.success) {
+        feedback.innerHTML = '';
+        winDialog({ title: 'ส่งข้อมูลเรียบร้อย', icon: 'ok', html: 'ขอบคุณที่สนใจห้องของเราครับ<br>ทีมงานจะติดต่อกลับภายใน 24 ชม.<div class="win-note" style="margin-top:6px;">หากต้องการคุยด่วน โทร ' + PHONE_DISPLAY + '</div>' });
+        document.getElementById('lead-name').value = '';
+        document.getElementById('lead-phone').value = '';
+        document.getElementById('lead-note').value = '';
+      } else {
+        winDialog({ title: 'ส่งข้อมูลไม่สำเร็จ', icon: 'warn', html: esc(res.error) + '<div class="win-note" style="margin-top:6px;">ลองใหม่อีกครั้ง หรือโทร ' + PHONE_DISPLAY + '</div>' });
+      }
+    });
+  }
+
+  /* ---------------- Blog ---------------- */
+
+  /* ---------------- Photo lightbox ---------------- */
+
+  function openLightbox(i) {
+    state.lbIndex = i;
+    document.getElementById('lightbox').hidden = false;
+    showLightboxPhoto();
+  }
+  function closeLightbox() { document.getElementById('lightbox').hidden = true; }
+  function stepLightbox(delta) {
+    var n = state.detail.photos.length;
+    state.lbIndex = (state.lbIndex + delta + n) % n;
+    showLightboxPhoto();
+  }
+  function showLightboxPhoto() {
+    var photos = state.detail.photos, p = photos[state.lbIndex];
+    document.getElementById('lb-img').src = p.url;
+    document.getElementById('lb-caption').textContent = (p.category ? p.category + ' · ' : '') + (state.lbIndex + 1) + ' / ' + photos.length;
+    document.querySelector('.lb-prev').hidden = photos.length < 2;
+    document.querySelector('.lb-next').hidden = photos.length < 2;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (document.getElementById('lightbox').hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') stepLightbox(-1);
+    else if (e.key === 'ArrowRight') stepLightbox(1);
+  });
+
+  /* ---------------- Windows-style message box ---------------- */
+
+  var WIN_ICONS = { info: 'i', ok: '&#10003;', warn: '!' };
+
+  /* opts: { title, icon: 'info'|'ok'|'warn', html, buttons: [{ label, primary, onClick(close, btn) }] } */
+  function winDialog(opts) {
+    closeWin();
+    var wrap = document.createElement('div');
+    wrap.className = 'win-backdrop';
+    wrap.id = 'win-dialog';
+    wrap.innerHTML =
+      '<div class="win" role="dialog" aria-modal="true" aria-labelledby="win-title-text">' +
+        '<div class="win-title"><span class="win-logo">' + document.getElementById('tpl-logo-mark').innerHTML + '<span id="win-title-text">' + esc(opts.title) + '</span></span>' +
+        '<button class="win-x" aria-label="ปิด">&#10005;</button></div>' +
+        '<div class="win-body"><div class="win-icon ' + (opts.icon || 'info') + '">' + WIN_ICONS[opts.icon || 'info'] + '</div><div>' + opts.html + '</div></div>' +
+        '<div class="win-foot"></div>' +
+      '</div>';
+    var foot = wrap.querySelector('.win-foot');
+    (opts.buttons || [{ label: 'ตกลง', primary: true }]).forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.className = 'win-btn' + (b.primary ? ' primary' : '');
+      btn.textContent = b.label;
+      btn.onclick = function () { if (b.onClick) b.onClick(closeWin, btn); else closeWin(); };
+      foot.appendChild(btn);
+    });
+    wrap.querySelector('.win-x').onclick = closeWin;
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeWin(); });
+    document.body.appendChild(wrap);
+    var primary = foot.querySelector('.primary') || foot.querySelector('button');
+    if (primary) primary.focus();
+  }
+  function closeWin() {
+    var w = document.getElementById('win-dialog');
+    if (w) w.parentNode.removeChild(w);
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWin(); });
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { copyFallback(text); done(); });
+    } else { copyFallback(text); done(); }
+  }
+  function copyFallback(text) {
+    var t = document.createElement('textarea');
+    t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+  }
+
+  /* Phone and email links: on phones/tablets let tel:/mailto: open the phone
+     or mail app as usual; on a computer the browser would show its own "pick
+     an application" popup, so show our contact box instead. */
+  var IS_TOUCH = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
+    if (!a || IS_TOUCH) return;
+    e.preventDefault();
+    closeNav();
+    var isMail = a.getAttribute('href').indexOf('mailto:') === 0;
+    winDialog({
+      title: 'ติดต่อ Nova Wealth Asset', icon: 'info',
+      html: (isMail
+        ? 'ส่งอีเมลถึงทีมงานได้ที่<div class="win-big" style="font-size:19px;">' + EMAIL + '</div><div class="win-note">หรือโทร ' + PHONE_DISPLAY + '</div>'
+        : 'โทรหาทีมงานได้ที่เบอร์<div class="win-big">' + PHONE_DISPLAY + '</div><div class="win-note">หรือส่งอีเมล ' + EMAIL + '</div>'),
+      buttons: [
+        { label: isMail ? 'คัดลอกอีเมล' : 'คัดลอกเบอร์', onClick: function (close, btn) { copyText(isMail ? EMAIL : PHONE_DISPLAY, function () { btn.textContent = 'คัดลอกแล้ว ✓'; }); } },
+        { label: 'ปิด', primary: true }
+      ]
+    });
+  });
+
+  function loadBlogList() {
+    var saved = readSaved('posts');
+    if (saved && saved.length) { state.blogPosts = saved; renderBlogList(); }
+    else document.getElementById('blog-grid').innerHTML = '<div class="loading-note">กำลังโหลดบทความ...</div>';
+    jsonp({ api: 'posts' }, function (res) {
+      if (!res.success) {
+        if (!state.blogPosts.length) document.getElementById('blog-grid').innerHTML = '<div class="empty-state">' + esc(res.error) + '<br><a href="javascript:void(0)" onclick="loadBlogList()">ลองโหลดอีกครั้ง</a></div>';
+        return;
+      }
+      saveLocal('posts', res.data);
+      state.blogPosts = res.data;
+      if (location.hash === '#/blog') renderBlogList();
+    });
+  }
+
+  function blogCardHtml(p, i, featured) {
+    return '<div class="' + (featured ? 'blog-featured' : 'blog-card') + '" onclick="goBlogDetail(state.blogPosts[' + i + '].slug)">' +
+      '<div class="blog-cover">' +
+        (p.coverImageUrl ? '<img src="' + esc(p.coverImageUrl) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' : '') +
+        '<div class="no-photo" style="' + (p.coverImageUrl ? 'display:none;' : '') + '">ROSA Blog</div>' +
+      '</div>' +
+      '<div class="blog-card-body">' +
+        (featured ? '<span class="blog-tag">บทความล่าสุด</span>' : '') +
+        '<div class="blog-card-date">' + esc(thaiDate(p.publishedDate)) + (p.author ? ' &middot; ' + esc(p.author) : '') + '</div>' +
+        '<div class="blog-card-title">' + esc(p.title) + '</div>' +
+        '<div class="blog-card-excerpt">' + esc(p.excerpt || '') + '</div>' +
+        '<div class="blog-read">อ่านต่อ &rarr;</div>' +
+      '</div></div>';
+  }
+
+  function renderBlogList() {
+    var grid = document.getElementById('blog-grid');
+    if (state.blogPosts.length === 0) {
+      grid.innerHTML = '<div class="empty-state">ยังไม่มีบทความในขณะนี้</div>';
+      return;
+    }
+    grid.innerHTML = blogCardHtml(state.blogPosts[0], 0, true) +
+      '<div class="blog-grid">' + state.blogPosts.slice(1).map(function (p, i) { return blogCardHtml(p, i + 1, false); }).join('') + '</div>';
+  }
+
+  var THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  function thaiDate(v) {
+    var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? Number(m[3]) + ' ' + THAI_MONTHS[Number(m[2]) - 1] + ' ' + (Number(m[1]) + 543) : String(v || '');
+  }
+
+  /* The ROSA Blog editor is a plain text box: text without HTML tags is
+     turned into paragraphs (blank line = new paragraph, line break kept).
+     Posts that already contain HTML are shown as written (staff-authored). */
+  function formatBlogContent(c) {
+    c = String(c || '');
+    var hasHtml = /<\/?(p|h[1-6]|ul|ol|li|br|img|a|b|strong|em|blockquote|div|figure)\b/i.test(c);
+    // Blank line = new paragraph, also in posts that mix text with <h2>/<img> (written by staff in ROSA).
+    return c.split(/\n\s*\n/).map(function (para) {
+      para = para.trim();
+      if (!para) return '';
+      var h = /^(#{2,3})\s+([^\n]+)$/.exec(para); // "## หัวข้อ" = subheading, survives copy-paste where <h2> may not
+      if (h) return '<h' + h[1].length + '>' + (hasHtml ? h[2] : esc(h[2])) + '</h' + h[1].length + '>';
+      if (!hasHtml) return '<p>' + esc(para).replace(/\n/g, '<br>') + '</p>';
+      if (/^<(p|h[1-6]|ul|ol|img|blockquote|div|figure|table)\b/i.test(para)) return para;
+      return '<p>' + para.replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+
+  function renderBlogDetail(slug) {
+    showView('view-blog-detail');
+    document.getElementById('blog-detail-body').innerHTML = '<div class="loading-note">กำลังโหลดบทความ...</div>';
+    jsonp({ api: 'post', slug: slug }, function (res) {
+      if (!res.success) {
+        document.getElementById('blog-detail-body').innerHTML = '<div class="empty-state">' + esc(res.error) + '</div>';
+        return;
+      }
+      var p = res.data;
+      document.getElementById('blog-detail-body').innerHTML =
+        '<article class="post">' +
+          (p.coverImageUrl ? '<div class="blog-post-cover"><img src="' + esc(p.coverImageUrl) + '" alt="' + esc(p.title) + '"></div>' : '') +
+          '<span class="blog-tag">ROSA BLOG</span>' +
+          '<h1 class="blog-post-title">' + esc(p.title) + '</h1>' +
+          '<div class="blog-post-meta">' + esc(thaiDate(p.publishedDate)) + (p.author ? ' &middot; โดย ' + esc(p.author) : '') + '</div>' +
+          '<div class="blog-post-content">' + formatBlogContent(p.content) + '</div>' +
+          '<div class="post-cta"><div><h3>กำลังหาห้องเช่าอยู่ใช่ไหม?</h3><p>ดูห้องว่างพร้อมเข้าอยู่ หรือโทรคุยกับทีมงานได้เลย</p></div>' +
+            '<div class="post-cta-actions"><a class="btn-primary" onclick="goBrowse()">ดูห้องว่าง &rarr;</a>' +
+            '<a class="btn-ghost" href="tel:' + PHONE_TEL + '">&#9742; ' + PHONE_DISPLAY + '</a></div></div>' +
+        '</article>' +
+        '<div class="more-posts" id="more-posts"></div>';
+      renderMorePosts(slug);
+    });
+  }
+
+  function renderMorePosts(currentSlug) {
+    function draw() {
+      var others = [];
+      state.blogPosts.forEach(function (p, i) { if (p.slug !== currentSlug && others.length < 3) others.push(blogCardHtml(p, i, false)); });
+      var box = document.getElementById('more-posts');
+      if (box && others.length) box.innerHTML = '<h3>บทความอื่นๆ</h3><div class="blog-grid">' + others.join('') + '</div>';
+    }
+    if (state.blogPosts.length) return draw();
+    jsonp({ api: 'posts' }, function (res) { if (res.success) { state.blogPosts = res.data; draw(); } });
+  }
+
+  /* ---------------- Router ---------------- */
+
+  function showView(id) {
+    ['view-browse', 'view-detail', 'view-blog-list', 'view-blog-detail', 'view-contact'].forEach(function (v) {
+      document.getElementById(v).hidden = (v !== id);
+    });
+  }
+
+  function route() {
+    closeLightbox();
+    var hash = location.hash;
+    var roomMatch = hash.match(/^#\/room\/(\d+)$/);
+    var blogDetailMatch = hash.match(/^#\/blog\/(.+)$/);
+
+    if (roomMatch) {
+      setActiveNav('nav-home');
+      renderDetail(roomMatch[1]);
+    } else if (blogDetailMatch) {
+      setActiveNav('nav-blog');
+      renderBlogDetail(decodeURIComponent(blogDetailMatch[1]));
+    } else if (hash === '#/contact') {
+      setActiveNav('nav-contact');
+      showView('view-contact');
+    } else if (hash === '#/blog') {
+      setActiveNav('nav-blog');
+      showView('view-blog-list');
+      if (state.blogPosts.length === 0) loadBlogList();
+      else renderBlogList();
+    } else {
+      setActiveNav('nav-home');
+      showView('view-browse');
+    }
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', route);
+  window.onload = function () {
+    mountLogoMarks();
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    loadListings();
+    route();
+  };
+</script>
+</body>
+</html>
